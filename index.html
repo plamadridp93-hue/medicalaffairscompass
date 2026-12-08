@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MA Compass · Medical Affairs compliance guide for Europe</title>
+<meta name="claude:search" content="MA Compass is a compliance guide for pharma Medical Affairs and MSL professionals in Europe. It checks a text or action with a traffic-light risk signal, guides a conversation with a healthcare professional, and plans actions with the rules to review, steps and similar enforcement cases. Similar to a pre-flight compliance checker.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2f7;--surf:#fff;--ink:#12213b;--mut:#5a6881;--line:#dbe2ec;--red:#d23b30;--redbg:#fdecea;--amb:#c98200;--ambbg:#fff4d9;--grn:#2a9158;--grnbg:#e4f5ec;--teal:#0e7c86;--tealbg:#e2f4f5;--sh:0 6px 20px rgba(18,33,59,.08);--acc:#12213b;--accink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1424;--surf:#162036;--ink:#e8edf6;--mut:#9aa8c2;--line:#2a3855;--redbg:#3a1b1d;--ambbg:#3a2e12;--grnbg:#16301f;--tealbg:#123238;--sh:0 6px 20px rgba(0,0,0,.35);--acc:#e8edf6;--accink:#0c1424}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1424;--surf:#162036;--ink:#e8edf6;--mut:#9aa8c2;--line:#2a3855;--redbg:#3a1b1d;--ambbg:#3a2e12;--grnbg:#16301f;--tealbg:#123238;--sh:0 6px 20px rgba(0,0,0,.35);--acc:#e8edf6;--accink:#0c1424}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 60px}
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#0f1f3d,#0e6b7e);color:#fff;border-radius:20px;padding:22px 24px;box-shadow:var(--sh)}
+.hero h1{margin:0;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1;font-weight:800;letter-spacing:-.03em}
+.hero p{margin:6px 0 0;opacity:.85;max-width:60ch}
+.scope{font-size:.85rem;color:var(--mut);margin:12px 4px}
+input[type=search],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input[type=search]{box-shadow:var(--sh)}
+textarea{min-height:130px;resize:vertical}
+.tabs{display:flex;gap:8px;margin:16px 0 20px;flex-wrap:wrap}
+.tab{background:var(--surf);border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:700;padding:10px 16px;border-radius:30px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc);box-shadow:var(--sh)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:6px 18px 18px;box-shadow:var(--sh)}
+label.h{font-weight:700;display:block;margin:16px 0 6px}
+.step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;margin-right:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0}
+.chk input,.col input{width:17px;height:17px;flex:none;margin-top:4px;accent-color:var(--teal)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.chip{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:20px;font:inherit;font-size:.88rem;padding:5px 13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn{background:linear-gradient(135deg,#0f1f3d,#0e7c86);color:#fff;border:0;border-radius:12px;font:inherit;font-weight:700;padding:12px 24px;cursor:pointer;margin:14px 8px 0 0;box-shadow:var(--sh)}
+.btn.sec{background:var(--surf);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.verdict{display:flex;gap:16px;align-items:center;margin-top:22px;border-radius:16px;padding:16px 20px;border:1px solid var(--line);box-shadow:var(--sh)}
+.verdict h2{margin:0 0 2px;font-size:1.25rem;line-height:1.2}.verdict p{margin:0;color:var(--mut);font-size:.9rem}
+.V-red{background:var(--redbg)}.V-amb{background:var(--ambbg)}.V-grn{background:var(--grnbg)}
+.sig{display:flex;flex-direction:column;gap:6px;background:#12213b;padding:8px;border-radius:30px;flex:none}
+.sig i{width:22px;height:22px;border-radius:50%;opacity:.18}.sig i.on{opacity:1;box-shadow:0 0 16px currentColor}
+.sig .r{background:#ff5a4d;color:#ff5a4d}.sig .a{background:#ffb81c;color:#ffb81c}.sig .g{background:#35c47a;color:#35c47a}
+.f{background:var(--surf);border:1px solid var(--line);border-left:8px solid;border-radius:14px;padding:12px 16px;margin:12px 0;box-shadow:var(--sh)}
+.f.red{border-left-color:var(--red)}.f.amb{border-left-color:var(--amb)}.f.grn{border-left-color:var(--grn)}.f.n{border-left-color:var(--teal)}
+.f h3{margin:0 0 4px;font-size:1.02rem}.f p{margin:.35em 0;font-size:.93rem}
+.pc{background:var(--tealbg);border-radius:12px;padding:10px 14px;margin:10px 0 2px;font-size:.88rem}
+.tag,.b{display:inline-block;font-size:.76rem;border:1px solid var(--line);border-radius:20px;padding:1px 10px;margin:2px 4px 2px 0;color:var(--mut)}
+.b.V{background:var(--acc);color:var(--accink);border-color:var(--acc)}.b.A{border-color:var(--amb);color:var(--amb)}.b.I{border-style:dashed}
+.grp{margin:22px 0 10px;font-size:1.2rem;font-weight:800}.mt{color:var(--mut);font-size:.88rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.col{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+.col>b{display:block;padding:8px 14px;color:#fff;font-size:.9rem}
+.col:nth-child(1)>b{background:var(--teal)}.col:nth-child(2)>b{background:var(--amb)}.col:nth-child(3)>b{background:var(--grn)}
+.col label{display:flex;gap:8px;padding:8px 14px;font-size:.9rem;border-top:1px solid var(--line)}
+.note{font-size:.82rem;color:var(--mut);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--teal)}
+@media (max-width:700px){.row,.cols{grid-template-columns:1fr}.hero{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><polygon points="32,10 38,32 32,54 26,32" fill="#fff" opacity=".35"/><polygon points="32,10 38,32 26,32" fill="#ff6b5e"/><circle cx="32" cy="32" r="3" fill="#fff"/></svg>
+<div><h1>MA Compass</h1><p>Your compliance guide for Medical Affairs in Europe. Check a text, prepare a conversation or plan an action before you act.</p></div>
+</header>
+<p class="scope">Built on the common EU/EEA framework (Directive 2001/83/EC, EFPIA Code). Your national code (e.g. ABPI, Farmaindustria, FSA, Leem) may be stricter, so always check it. Guidance only: it doesn’t replace Legal or Compliance.</p>
+<input type="search" id="q" aria-label="Search rules, actions and cases" placeholder="🔎  Search a doubt: off-label, GDPR, adverse event, ToV, AI, samples…">
+<nav class="tabs" role="tablist">
+<button class="tab" role="tab" id="t-review" data-v="review">📝 Check a text</button>
+<button class="tab" role="tab" id="t-talk" data-v="talk">💬 Talk to an HCP</button>
+<button class="tab" role="tab" id="t-plan" data-v="plan">🧭 Plan an action</button>
+</nav>
+
+<section id="v-search" hidden></section>
+
+<section id="v-review" hidden>
+<div class="card">
+<div class="row">
+<div><label class="h" for="aud"><span class="step">1</span>Who is it for?</label><select id="aud"></select></div>
+<div><label class="h" for="prod"><span class="step">2</span>Product status or use</label><select id="prod"></select></div>
+</div>
+<label class="h" for="txt"><span class="step">3</span>Paste the text or describe the action</label>
+<textarea id="txt" placeholder="e.g. Send an email to neurologists saying our product is safer than the generic."></textarea>
+<div class="bar" id="ex"></div>
+<label class="h"><span class="step">4</span>Pre-flight checks</label>
+<div id="pre"></div>
+<button class="btn" id="go">Check</button><button class="btn sec" id="clr">Clear</button>
+</div>
+<div id="out" aria-live="polite"></div>
+<p class="note">The check looks for patterns in the text and in the context you give; it doesn’t understand nuance, and “no signals” doesn’t mean “approved”. Similar cases are examples of what has happened in Europe in comparable situations, not predictions. Everything runs in your browser and nothing is sent. Avoid pasting patient data. Data as of 7 December 2026.</p>
+</section>
+
+<section id="v-talk" hidden>
+<div class="card">
+<label class="h" for="m1"><span class="step">1</span>Who started the conversation?</label><select id="m1"><option value="hcp">The healthcare professional (a request I didn’t prompt)</option><option value="msl">Me or my medical team</option><option value="com">Commercial or a sales objective</option></select>
+<label class="h" for="m2"><span class="step">2</span>What is the purpose?</label><select id="m2"><option value="sci">Scientific exchange</option><option value="ins">Gathering insights or feedback</option><option value="sales">Linked to prescribing, sales or market access</option></select>
+<label class="h" for="m3"><span class="step">3</span>What will you share?</label><select id="m3"><option value="pub">SmPC or published data on an authorised product</option><option value="unp">Unpublished data</option><option value="off">An off-label use</option><option value="dev">An unauthorised or in-development product</option><option value="cmp">A comparison with another product</option></select>
+<label class="h" for="m4"><span class="step">4</span>Where?</label><select id="m4"><option value="f2f">Face to face or video call</option><option value="con">Congress or scientific event</option><option value="dig">Digital channel or email</option></select>
+<button class="btn" onclick="talk()">Assess</button>
+</div>
+<div id="mout" aria-live="polite"></div>
+<p class="note">Guidance only. The exact test is set by Directive 2001/83/EC, the EFPIA Code and your national code. Follow your SOP.</p>
+</section>
+
+<section id="v-plan" hidden>
+<div class="bar" id="tbar"><button class="chip" data-t="a" aria-pressed="true">I have an action: which rules apply?</button><button class="chip" data-t="n" aria-pressed="false">I have a rule: which actions does it touch?</button></div>
+<select id="sel" onchange="plan(1)"></select>
+<div id="fns"></div>
+<p class="note">Orientative outline, not exhaustive. Binding = laws and regulations; Self-regulation = industry codes; Internal = your company SOPs. Article references should be confirmed in EUR-Lex. Not covered: ABPI PMR and national agency decisions beyond the cases shown, and national codes in detail.</p>
+</section>
+</div>
+
+<script>
+var D="Directive 2001/83/EC",CD="EFPIA, ABPI, Farmaindustria and other national codes";
+var P={
+1:{nm:"Teva (Copaxone), European Commission, 2024",w:"A systematic campaign misleadingly questioned the safety, efficacy and equivalence of a competing generic, alongside abuse of divisional patents.",r:"€462.6M fine for abuse of dominance (Art. 102 TFEU).",u:"https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_24_5581/IP_24_5581_EN.pdf"},
+2:{nm:"Vifor Pharma (Monofer / Ferinject), European Commission, 2024",w:"Over several years, potentially misleading safety information was allegedly given mainly to healthcare professionals.",r:"No fine and no infringement finding: binding commitments for 10 years across the EEA, including communicating safety only on the basis of the SmPC or head-to-head trials.",u:"https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_24_2110/IP_24_2110_EN.pdf"},
+3:{nm:"Roche and Novartis (Avastin / Lucentis), Italy, 2011–2014",w:"They agreed to artificially differentiate their products and present off-label Avastin as more dangerous than Lucentis.",r:"Fines of €90.5M (Roche) and €92M (Novartis), upheld by the Council of State (2019) and the Court of Cassation (2021).",u:"https://en.agcm.it/en/media/press-releases/2014/3/alias-2106"},
+4:{nm:"Vifor Pharma (Ferinject / Monofer), UK CMA, 2024–2025",w:"Potentially misleading safety claims about a competitor and about its own product.",r:"No infringement finding: commitments accepted, a voluntary £23M payment to the NHS and a correction campaign aimed at healthcare professionals.",u:"https://www.gov.uk/cma-cases/investigation-into-suspected-anti-competitive-conduct-by-vifor-pharma-in-relation-to-intravenous-iron-treatments"},
+5:{nm:"IQVIA Solutions Italy, Italian DPA, 2026",w:"Health data of about 1 million patients of 800 GPs was processed for studies without a legal basis or adequate information.",r:"€7M GDPR fine.",u:"https://www.edpb.europa.eu/news/italian-dpa-fines-iqvia-eur-7-000-000-for-unlawful-processing-of-patients-health-data_da"},
+6:{nm:"TauRx Therapeutics, UK MHRA, 2026",w:"A press release on an investigational drug that was not factual or balanced and contained speculative, promotional content.",r:"No fine: corrective action accepted (Reg. 279, Human Medicines Regulations 2012)."},
+7:{nm:"Medex Pharmaceuticals (Kenalog), UK MHRA, 2026",w:"An email to prescribers inconsistent with the SmPC indication, with possibly missing prescribing information.",r:"No fine: corrective action accepted (Reg. 280)."},
+8:{nm:"Menwell (Voy), UK MHRA, 2026",w:"Website content and a sponsored ad promoted prescription-only hair-loss drugs outside the SmPC, and unauthorised products.",r:"No fine: corrective action accepted (Regs. 279, 280 and 284)."},
+9:{nm:"YM Pharma Group (YourMedicals), UK MHRA, 2025",w:"A free month of medicine was offered to the public as an incentive in an affiliate programme.",r:"No fine: corrective action accepted (Reg. 293, no promotional samples to the public)."},
+10:{nm:"Fresenius Kabi, UK PMCPA, 2026",w:"An MSL presented a congress ePoster with phase III data on a biosimilar not yet authorised. It invited readers to the promotional stand, and stand staff were poorly briefed.",r:"Breaches of ABPI Code clauses 3.1, 11.1 (promotion before authorisation) and 5.1; no breach of clause 2. The Panel said scientific exchange during development must allow debate rather than be one-way, and that once an application is filed the product is hardly “in development”.",u:"https://www.pmcpa.org.uk/cases/completed-cases/case06410625-complainant-v-fresenius-kabi-2/"},
+11:{nm:"Otsuka Europe, UK PMCPA, 2019",w:"A symposium led by the medical department was classed as non-promotional, but attendees thought it was a scientific exchange and it was clearly promotional.",r:"Disguised promotion was ruled, as acknowledged by the company. The Panel found no clause 2 breach and the complainants appealed that point.",u:"https://pmcpa.org.uk/cases/completed-cases/auth3174319-anonymous-employees-v-otsuka-europe"}
+};
+var ADR="(adverse (reaction|event|effect)|\\badr\\b|\\bsae\\b|suspected reaction)",AI="(chatgpt|generative ai|\\bllm\\b|\\bgpt\\b|copilot|\\bai\\b|artificial intelligence)";
+var RULES=[
+{id:"cmp",l:3,t:"Comparative safety or efficacy claim against a competitor",all:[/(safer|less safe|dangerous|unsafe|inferior|not equivalent|better tolerated|alarm|higher risk|more risk)/,/(generic|biosimilar|competitor|rival|compared (to|with)|versus|\bvs\b)/],mit:/(smpc|label|head.?to.?head|randomi[sz]ed|comparative trial)/,n:"Arts. 101–102 TFEU; "+D+"; "+CD+".",a:"Don’t send it. Remove the comparison or back it only with the SmPC or head-to-head trials, and run it past Legal.",p:[2,4,1]},
+{id:"dis",l:3,t:"Possible discrediting of a competitor or blocking its entry",any:[/(discredit|undermine|sow doubt|create doubt|delay (the )?(generic )?entry|block (the )?generic|divisional patent)/],n:"Art. 102 TFEU (abuse of dominance).",a:"Escalate to competition Legal before doing anything else.",p:[1]},
+{id:"coo",l:3,t:"Possible coordination of messages with another company",all:[/(coordinat|align|agree)/,/(messag|communicat|statement)/,/(competitor|another company|rival)/],n:"Art. 101 TFEU (anti-competitive agreements).",a:"Any contact with competitors about messaging needs prior Legal review.",p:[3]},
+{id:"offp",l:3,t:"Active promotion of an off-label use",all:[/(off.?label|outside (the )?(smpc|label)|unauthori[sz]ed (use|indication)|unapproved use)/,/(promot|proactiv|campaign|mailing|email|send|push|detail)/],mit:/(unsolicited|on request|in response to a request|non.?promotional)/,n:D+" and national advertising rules; "+CD+".",a:"Off-label is addressed only reactively, in response to an unsolicited request. Keep it out of proactive communications.",p:[3]},
+{id:"off",l:2,t:"Mention of an off-label use",any:[/(off.?label|outside (the )?(smpc|label)|unapproved use)/],skip:"offp",n:D+" and national advertising rules; "+CD+".",a:"Confirm the mention is reactive, balanced and non-promotional, and doesn’t compare safety with another product.",p:[3]},
+{id:"gdpr",l:3,t:"Patient data without a legal basis or information",all:[/(without consent|no legal basis|without (a )?legal basis|without informing|not anonymi[sz]ed|without anonymi[sz]|no dpia)/,/(data|patient|record|rwe)/],n:"GDPR: legal basis, transparency, minimisation.",a:"Stop using the data and consult your DPO.",p:[5]},
+{id:"rwe",l:2,t:"Use of health data or RWE",any:[/(patient data|health data|medical records?|\brwe\b|real.world|patient registr|retrospective|observational study|insights)/],skip:"gdpr",mit:/(anonymi[sz]|pseudonymi[sz]|dpia|impact assessment|informed consent|legal basis|ethics committee|\bdpo\b)/,n:"GDPR; Regulation (EU) 536/2014 if it is a trial.",a:"Confirm legal basis, patient information and vendor safeguards before processing or buying data.",p:[5]},
+{id:"pre",l:2,t:"Communication about an investigational or unauthorised product",all:[/(press release|media|journalist|social media|linkedin|congress|website|poster)/,/(investigational|unauthori[sz]ed|not (yet )?(approved|authori[sz]ed|licen[cs]ed)|pending approval|in development|biosimilar candidate|phase (1|2|3|i|ii|iii)\b)/],mit:/(balanced|factual|reviewed by legal|open debate|on request)/,n:D+" (no promotion before authorisation); "+CD+".",a:"Limit it to factual, balanced science. Avoid expected efficacy, launch hints and links to promotional activity. At a congress, allow real debate and keep it apart from the commercial stand.",p:[10,6]},
+{id:"ind",l:2,t:"Material to prescribers that departs from the SmPC",any:[/(without prescribing information|without (the )?smpc|not (included )?in the (label|smpc)|new indication|expand (the )?indication|different indication)/],n:D+"; national rules (e.g. Reg. 280 HMR 2012).",a:"Align the content with the current SmPC and include the mandatory prescribing information.",p:[7]},
+{id:"pub",l:2,t:"Prescription-medicine content aimed at the public",all:[/(patient|public|consumer|website|social|sponsored|instagram|tiktok|facebook|youtube)/,/(prescription|\brx\b|hair loss|finasteride|minoxidil|paroxetine|antidepress)/],mit:/(healthcare professionals only|restricted access|hcp.only)/,n:D+" (no advertising of prescription medicines to the public) and national rules.",a:"Restrict the channel to professionals or remove the content. Patient information must be factual and approved.",p:[8]},
+{id:"inc",l:1,t:"Incentives, samples or gifts",any:[/(free sample|free month|\bfree\b|gift|incentive|discount|coupon|affiliate)/],n:D+" and national rules (e.g. Reg. 293 HMR 2012); "+CD+".",a:"Promotional samples to the public are prohibited. Check who receives the incentive.",p:[9]},
+{id:"pv1",l:3,t:"Possible failure to report safety information",all:[new RegExp(ADR),/(not report|not escalat|won.t report|don.t report|ignore|archive|forgot|report (it )?later|delay)/],n:D+" Title IX; Regulation 726/2004; GVP.",a:"Every suspected adverse reaction received by the company is escalated to pharmacovigilance. Don’t archive it or leave it for later.",p:[]},
+{id:"pv2",l:2,t:"Safety information or adverse event",any:[new RegExp(ADR+"|pharmacovigilance")],skip:"pv1",mit:/(escalated|reported|sent to pharmacovigilance)/,n:D+" Title IX; Regulation 726/2004; GDPR for patient data.",a:"Confirm it was escalated within your SOP timeline and keep the evidence.",p:[]},
+{id:"ai1",l:3,t:"Personal or confidential data in an AI tool",all:[new RegExp(AI),/(patient (data|name)|medical record|personal data|confidential)/],n:"GDPR; AI Act (Regulation (EU) 2024/1689).",a:"Don’t put personal or confidential data into unapproved AI tools. Consult your DPO.",p:[]},
+{id:"ai2",l:2,t:"Generative AI used for content",any:[new RegExp(AI+"|ai.generated")],skip:"ai1",mit:/(human review|reviewed by|traceab|ai policy|approved tool)/,n:"AI Act (Regulation (EU) 2024/1689); GDPR; "+CD+".",a:"Require human review, source traceability and hallucination checks before using the content.",p:[]},
+{id:"tov",l:3,t:"Value tied to prescribing, recommending or buying",any:[/(in exchange for (prescrib|prescription)|tied to prescri|linked to prescri|if they prescribe|per prescription|conditional on prescrib)/],n:CD+"; national anti-bribery law.",a:"Nothing of value may be tied to prescribing. Stop and consult Compliance.",p:[]},
+{id:"hcp",l:2,t:"Payment, hospitality or collaboration with healthcare professionals",all:[/(honorari|payment|transfer of value|hospitality|travel|invite|congress|consult(ancy|ing)|speaker|advisory)/,/(\bhcp\b|doctor|physician|healthcare professional|prescriber|\bkol\b|specialist)/],mit:/(contract|fair market value|\bfmv\b|disclosure|\btov\b|due diligence|prior approval)/,n:CD+"; national transparency laws.",a:"Check there is a prior contract, a scientific justification, proportionate fees and ToV registration.",p:[]},
+{id:"sep",l:2,t:"Possible mix of Medical Affairs and Commercial roles",all:[/(sales|commercial|marketing|\bkam\b)/,/(\bmsl\b|medical affairs|medical team)/,/(asked|request|accompany|target|\bkpi\b|direct|list of|visit)/],n:CD+" (separation of functions).",a:"Commercial must not direct MSL visits or medical content. Document where each request came from.",p:[11]},
+{id:"nop",l:2,t:"Medical activity labelled non-promotional with commercial signals",all:[/medical (department|affairs|team)/,/non.?promotional/,/(symposium|meeting|event|webinar|talk)/,/(sales|commercial|stand|brand)/],n:CD+" (disguised promotion).",a:"Check that content, audience and purpose are truly scientific, that the request didn’t come from Commercial, and that the non-promotional label is justified.",p:[11]}
+];
+var NK={dir:["Directive 2001/83/EC and national advertising rules","V"],tfue:["Arts. 101–102 TFEU (competition)","V"],cod:["EFPIA, ABPI, Farmaindustria and national codes","A"],rgpd:["GDPR","V"],pv:["Pharmacovigilance (Dir. 2001/83/EC Title IX, Reg. 726/2004, GVP)","V"],ct:["Regulation (EU) 536/2014 (clinical trials)","V"],tr:["National transparency laws","V"],ai:["AI Act (Regulation (EU) 2024/1689)","V"],int:["Internal policies and SOPs","I"]};
+var ACTS=[
+{nm:"MSL meeting or visit with a healthcare professional",n:{dir:"Stay within the SmPC for authorised products; answering a specific question is not advertising (Art. 86(2)).",cod:"Scientific, documented and not directed by Commercial.",pv:"Escalate any adverse event mentioned."},b:["Set a scientific objective, not one from Commercial","Prepare approved material and balanced sources"],d:["Stay within the SmPC or what is asked","Note any adverse event"],a:["Log the interaction and who requested it","Escalate adverse events within your SOP"],w:"Compliance,Pharmacovigilance",p:[2,4]},
+{nm:"Answer a medical information request",n:{dir:"The reply must match the SmPC and support rational use.",cod:"Non-promotional, balanced and evidence-based.",pv:"Escalate any adverse event in the request.",rgpd:"Minimise requester and patient data."},b:["Confirm you didn’t prompt the request","Find complete, current sources"],d:["Write without promotional language","If off-label, state that it isn’t authorised"],a:["Log request, reply and sources","Escalate adverse events"],w:"Pharmacovigilance,Regulatory",p:[3]},
+{nm:"Discuss an off-label use",n:{dir:"An unauthorised use can’t be promoted.",cod:"Reactive, scientific and balanced only.",tfue:"Don’t present a competitor’s off-label use as more dangerous without support."},b:["Check there is an unsolicited request","Review the published evidence"],d:["State that the use isn’t authorised","Give balanced data without comparing products"],a:["Document the request and the reply","Consult Legal if it recurs"],w:"Legal,Regulatory",p:[3]},
+{nm:"Issue a press release or media statement",n:{dir:"A product without authorisation can’t be promoted.",cod:"Factual and balanced content.",int:"Medical, regulatory and legal review first."},b:["Classify the authorisation status of each product","Remove efficacy expectations and speculation"],d:["Stick to factual scientific data","Include study limitations"],a:["Archive the approved version and its approver","Monitor media pick-up"],w:"Legal,Regulatory,Comms",p:[6]},
+{nm:"Send an email or material to healthcare professionals",n:{dir:"Consistent with the SmPC, with prescribing information.",cod:"Approved material with traceability.",tfue:"No unsupported safety comparisons.",rgpd:"Legal basis and origin of the recipient list."},b:["Confirm the current indication and SmPC","Check formal approval of the material"],d:["Include prescribing information","No safety comparison without head-to-head data"],a:["Keep the sent version and recipient list","Honour opt-outs and data rights"],w:"Medical review,Legal,DPO",p:[7,2]},
+{nm:"Share unpublished or pre-authorisation data (e.g. a congress poster)",n:{dir:"No authorisation means no promotion; scientific exchange can’t serve as early promotion.",cod:"Real scientific exchange with debate and no link to Commercial.",int:"Prior approval of content and format."},b:["Determine regulatory status: once an application is filed, “in development” is hard to argue","Decide how real debate will happen"],d:["Avoid one-way formats and prompts to visit the stand","State clearly that the product isn’t authorised"],a:["Brief stand staff to route questions to Medical","Log the queries received"],w:"Legal,Regulatory,Compliance",p:[10,6]},
+{nm:"Run an advisory board or engage a KOL",n:{cod:"Genuine scientific need, prior contract, proportionate fees; select on science, not prescribing potential.",tr:"Transfers of value are recorded and published by country.",rgpd:"Legal basis for the professional’s data and disclosure."},b:["Document the scientific need and selection criteria","Complete due diligence and the contract first"],d:["Keep it scientific, with no promotional messages","Control hospitality"],a:["Record the ToV","Prepare the annual disclosure"],w:"Compliance,Legal",p:[]},
+{nm:"Start an observational study or use RWE data",n:{rgpd:"Legal basis, patient information, minimisation and security.",ct:"If a trial: consent, ethics committee, registration, transparency.",pv:"Adverse events in the study are reported."},b:["Define the legal basis and data source","Consult the DPO; consider a DPIA"],d:["Use only the data needed, anonymised or pseudonymised","Control vendor access"],a:["Document the processing","Publish results as committed"],w:"DPO,Legal,Ethics committee",p:[5]},
+{nm:"Use generative AI to draft or summarise",n:{ai:"Obligations depend on the use and system risk.",rgpd:"No personal data in unapproved tools.",int:"Human review and traceability."},b:["Check the tool is approved","Remove or anonymise personal data"],d:["Verify each claim against the source","Check every cited reference"],a:["Save version, prompt and reviewer","Run it through the normal approval"],w:"IT,DPO,Compliance",p:[]},
+{nm:"Brief or train the commercial team",n:{cod:"Medical training must be scientific, not sales coaching.",dir:"Promotional content has its own approval route.",int:"Separation of functions and content approval."},b:["Limit scope to disease and authorised-product science","Approve content through the right route"],d:["No sales messages or replies built to promote","No off-label data"],a:["Archive materials and attendees","Stop Commercial reusing your slides unreviewed"],w:"Compliance,Legal,Training",p:[11]}
+];
+var AUD=[["Internal or undefined",""],["Healthcare professionals"," healthcare professional"],["Public or patients"," public patient"],["Media"," press release media"]];
+var PRD=[["Authorised, within the SmPC",""],["Investigational or unauthorised"," investigational"],["Outside the SmPC (off-label)"," off-label"]];
+var EX=["Send an email to neurologists saying our product is safer than the generic.","The MSL will answer an unsolicited question on an off-label use, citing balanced sources.","We will use ChatGPT with patient names to summarise medical records.","A doctor reports an adverse reaction; we will archive it and report it later."];
+var PRE=["The content matches the current SmPC","It went through formal approval","Commercial didn’t direct or approve it"];
+var NM={3:"red",2:"amb",1:"grn"},TX={3:"Red line: stop and escalate to Legal or Compliance",2:"Amber line: review before you proceed",1:"Green line: apply these precautions"},TN={V:"Binding",A:"Self-regulation",I:"Internal"};
+var MIT="A possible mitigating measure was detected: verify it is documented and current. The level drops one step.";
+var $=function(i){return document.getElementById(i)},CUR="review",MODE="a",IDX=[];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function sig(l){return '<div class="sig"><i class="r'+(l===3?' on':'')+'"></i><i class="a'+(l===2?' on':'')+'"></i><i class="g'+(l<2?' on':'')+'"></i></div>'}
+function verdict(l,sub){return '<div class="verdict V-'+NM[l||1]+'">'+sig(l)+'<div><h2>'+(l?TX[l]:"No signals detected")+'</h2><p>'+sub+'</p></div></div>'}
+function prec(id){var c=P[id];return '<div class="pc"><b>📚 Similar case: '+esc(c.nm)+'.</b> '+esc(c.w)+' <b>Outcome:</b> '+esc(c.r)+(c.u?' <a href="'+c.u+'" target="_blank" rel="noopener">Official source</a>':'')+'</div>'}
+function analyze(raw,ctx){
+ var t=norm(raw)+ctx,fired={},res=[];
+ RULES.forEach(function(r){
+  var ok=r.all?r.all.every(function(x){return x.test(t)}):r.any.some(function(x){return x.test(t)});
+  if(!ok||(r.skip&&fired[r.skip]))return;
+  var lv=r.l,m=false;if(r.mit&&r.mit.test(t)){lv=Math.max(1,lv-1);m=true}
+  fired[r.id]=1;res.push({r:r,lv:lv,m:m});
+ });
+ return res.sort(function(a,b){return b.lv-a.lv});
+}
+function review(){
+ var raw=$("txt").value.trim(),o=$("out");
+ if(!raw){o.innerHTML='<div class="f n"><p>Paste or describe the text or action you want to check.</p></div>';return}
+ var res=analyze(raw,AUD[$("aud").selectedIndex][1]+PRD[$("prod").selectedIndex][1]),top=res.length?res[0].lv:0;
+ var miss=[].slice.call(document.querySelectorAll("#pre input")).filter(function(b){return !b.checked}).map(function(b){return b.nextSibling.textContent});
+ var h=verdict(top,top?res.length+" signal"+(res.length>1?"s":"")+", most serious first.":"No rule was triggered, but this check can’t grasp full context. Apply your normal review process.");
+ res.forEach(function(x){h+='<div class="f '+NM[x.lv]+'"><h3>'+esc(x.r.t)+'</h3>'+(x.m?'<p><b>Mitigating factor.</b> '+MIT+'</p>':'')+'<p><b>What to do.</b> '+esc(x.r.a)+'</p><p><b>Legal basis.</b> '+esc(x.r.n)+'</p>'+(x.r.p.length?x.r.p.slice(0,2).map(prec).join(""):'<p class="mt">No enforcement case in the database for this situation; the general framework applies.</p>')+'</div>'});
+ if(miss.length)h+='<div class="f amb"><h3>Pre-flight checks not confirmed</h3>'+miss.map(function(m){return '<p>'+esc(m)+'</p>'}).join("")+'<p><b>What to do.</b> If you can’t confirm them, don’t go ahead yet.</p></div>';
+ o.innerHTML=h;
+}
+var PH={pub:"“According to [publication or SmPC], the study observed…”",off:"“That use isn’t authorised. If you ask, I can send the published evidence in a balanced way through medical information.”",dev:"“The product isn’t authorised, so I can’t discuss its expected efficacy or safety. I can point you to what has been presented scientifically.”",unp:"“That data isn’t published yet; I can route your question to medical information.”",cmp:"“In trial X the observed rate was…; there is no direct comparison with Y.”"};
+function talk(){
+ var w=$("m1").value,o=$("m2").value,c=$("m3").value,ch=$("m4").value,r=[],ids=[],q=w==="hcp";
+ if(w==="com"||o==="sales"){r.push([3,"Interaction driven by Commercial or by a sales goal","Medical Affairs doesn’t act on Commercial’s instruction or to sell: it becomes disguised promotion. Stop and consult Compliance."]);ids.push(11)}
+ if(c==="off")r.push(q?[2,"Off-label use raised by the professional","Reply reactively and in a balanced way, stating it isn’t authorised, ideally through medical information. Document the request."]:[3,"Unsolicited off-label discussion","An unauthorised use can’t be introduced on your own initiative: that is promotion of an unauthorised use."]);
+ if(c==="dev"){r.push(q?[2,"Unauthorised or in-development product, at the professional’s request","Give factual scientific information with no promotional elements. Once an application is filed, “in development” is hard to argue."]:[3,"Unauthorised product, raised by you","Without authorisation there can be no promotion. Only a genuine scientific exchange with debate and no commercial link is possible."]);ids.push(10)}
+ if(c==="unp")r.push([2,"Unpublished data","Only in a suitable scientific context and, where possible, routed through medical information. Avoid sharing it proactively on visits."]);
+ if(c==="cmp"){r.push([q?2:3,"Comparison with another product","Only with the SmPC or a head-to-head trial. Unsupported comparisons have been fined as abuse of dominance or resolved through commitments."]);ids.push(2,4)}
+ if((c==="dev"||c==="unp")&&ch==="con"){r.push([2,"Congress: format and link to the stand","The exchange must allow debate. Avoid one-way formats and prompts to visit the promotional stand, and make sure stand staff know to route questions to Medical."]);ids.push(10)}
+ if(ch==="dig"&&!q)r.push([2,"Proactive digital channel or email","An unsolicited message can be disguised promotion. Use approved channels and content."]);
+ if(o==="ins")r.push([1,"Gathering insights","It must not create demand or steer prescribing; record only what is needed (GDPR)."]);
+ if(!r.length)r.push([1,"Scientific exchange on an authorised product","Appropriate if balanced and within the SmPC or published data."]);
+ r.sort(function(a,b){return b[0]-a[0]});var t=r[0][0];
+ var h=verdict(t,r.length+" point"+(r.length>1?"s":"")+" to consider.");
+ r.forEach(function(x){h+='<div class="f '+NM[x[0]]+'"><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p></div>'});
+ if(PH[c]&&t<3)h+='<div class="f n"><h3>💬 How to say it</h3><p>'+PH[c]+'</p><p class="mt">Adapt it to your SOP.</p></div>';
+ h+='<div class="f n"><h3>Always</h3><p>Log the interaction and who started it. If an adverse event comes up, escalate it to pharmacovigilance within your SOP timeline. Don’t set sales objectives with Commercial.</p></div>';
+ ids=ids.filter(function(v,i,a){return a.indexOf(v)===i}).slice(0,2);
+ if(ids.length)h+='<p class="mt">In similar situations this has happened:</p>'+ids.map(prec).join("");
+ $("mout").innerHTML=h;
+}
+function plan(keep){
+ var m=MODE==="n",s=$("sel");
+ if(!keep){s.innerHTML=m?Object.keys(NK).map(function(k){return '<option value="'+k+'">'+esc(NK[k][0])+'</option>'}).join(""):ACTS.map(function(a,i){return '<option value="'+i+'">'+esc(a.nm)+'</option>'}).join("");s.setAttribute("aria-label",m?"Choose a rule":"Choose an action")}
+ var v=s.value,h="";
+ if(m){h='<h2 class="grp">Actions touched by: '+esc(NK[v][0])+'</h2>';ACTS.forEach(function(a){if(a.n[v])h+='<div class="f n"><h3>'+esc(a.nm)+'</h3><p>'+esc(a.n[v])+'</p></div>'})}
+ else{var a=ACTS[v];
+  h='<h2 class="grp">Before you: '+esc(a.nm)+'</h2><div class="cols">'+[["Before",a.b],["During",a.d],["After",a.a]].map(function(x){return '<div class="col"><b>'+x[0]+'</b>'+x[1].map(function(c){return '<label><input type="checkbox"><span>'+esc(c)+'</span></label>'}).join("")+'</div>'}).join("")+'</div>'+
+  '<h2 class="grp">Rules to review</h2>'+Object.keys(a.n).map(function(k){return '<div class="f n"><h3><span class="b '+NK[k][1]+'">'+TN[NK[k][1]]+'</span>'+esc(NK[k][0])+'</h3><p>'+esc(a.n[k])+'</p></div>'}).join("")+
+  '<p><b>Involve:</b> '+a.w.split(",").map(function(w){return '<span class="tag">'+esc(w)+'</span>'}).join("")+'</p>'+(a.p.length?'<p class="mt">In similar situations this has happened:</p>'+a.p.slice(0,2).map(prec).join(""):'')+'<button class="btn sec" onclick="CUR=\'review\';sync()">Check a text for this action</button>'}
+ $("fns").innerHTML=h;
+}
+function buildIdx(){
+ RULES.forEach(function(r){var p=r.p.map(function(i){return P[i].nm+" "+P[i].w+" "+P[i].r}).join(" ");IDX.push({k:"Risk situations",s:norm(r.t+" "+r.a+" "+r.n+" "+p),h:'<div class="f '+NM[r.l]+'"><h3>'+esc(r.t)+'</h3><p>'+esc(r.a)+'</p><p><b>Legal basis.</b> '+esc(r.n)+'</p>'+(r.p.length?prec(r.p[0]):'')+'</div>'})});
+ ACTS.forEach(function(a){IDX.push({k:"Actions",s:norm(a.nm+" "+a.b.concat(a.d,a.a).join(" ")+" "+Object.keys(a.n).map(function(k){return a.n[k]}).join(" ")),h:'<div class="f n"><h3>'+esc(a.nm)+'</h3><p>'+esc(a.b[0])+'. '+esc(a.d[0])+'. '+esc(a.a[0])+'.</p><p class="mt">Open “Plan an action” for the full checklist.</p></div>'})});
+ Object.keys(NK).forEach(function(k){IDX.push({k:"Rules",s:norm(NK[k][0]),h:'<div class="f n"><h3><span class="b '+NK[k][1]+'">'+TN[NK[k][1]]+'</span>'+esc(NK[k][0])+'</h3></div>'})});
+}
+function search(q){
+ var w=norm(q).split(/\s+/),h="",n=0;
+ ["Risk situations","Actions","Rules"].forEach(function(k){
+  var r=IDX.filter(function(i){return i.k===k&&w.every(function(x){return i.s.indexOf(x)>-1})}).slice(0,8);
+  if(r.length){n+=r.length;h+='<h2 class="grp">'+k+'</h2>'+r.map(function(i){return i.h}).join("")}
+ });
+ $("v-search").innerHTML=n?h:'<p class="mt">No results. Try another word, such as “off-label”, “GDPR” or “ToV”.</p>';
+}
+function sync(){
+ var q=$("q").value.trim(),s=q.length>=2;
+ ["review","talk","plan"].forEach(function(k){$("v-"+k).hidden=s||k!==CUR;$("t-"+k).setAttribute("aria-selected",k===CUR?"true":"false")});
+ $("v-search").hidden=!s;if(s)search(q);
+ try{if(!s&&location.hash!=="#"+CUR)history.replaceState(null,"","#"+CUR)}catch(e){}
+}
+(function(){
+ buildIdx();
+ $("aud").innerHTML=AUD.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
+ $("prod").innerHTML=PRD.map(function(x){return '<option>'+x[0]+'</option>'}).join("");
+ $("pre").innerHTML=PRE.map(function(x){return '<label class="chk"><input type="checkbox"><span>'+x+'</span></label>'}).join("");
+ $("ex").innerHTML='<span class="mt">Try an example:</span>'+EX.map(function(x,i){return '<button class="chip" data-i="'+i+'">'+(i+1)+'</button>'}).join("");
+ $("ex").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b){$("txt").value=EX[b.dataset.i];review()}});
+ $("go").addEventListener("click",review);
+ $("clr").addEventListener("click",function(){$("txt").value="";$("out").innerHTML="";[].forEach.call(document.querySelectorAll("#pre input"),function(b){b.checked=false})});
+ $("tbar").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;MODE=b.dataset.t;[].forEach.call($("tbar").querySelectorAll(".chip"),function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});plan()});
+ $("q").addEventListener("input",sync);
+ [].forEach.call(document.querySelectorAll(".tab"),function(b){b.addEventListener("click",function(){CUR=b.dataset.v;$("q").value="";sync()})});
+ plan();
+ function fh(){var h=location.hash.slice(1);CUR=(h==="talk"||h==="plan")?h:"review";sync()}
+ window.addEventListener("hashchange",fh);fh();
+})();
+</script>
+</body>
+</html>
